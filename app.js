@@ -1,5 +1,11 @@
 const PASOS = SECCIONES.flatMap((s, i) => s.pasos.map(p => ({ ...p, s: i })));
 const $ = q => document.querySelector(q);
+// Quien abre el enlace con #clave=... es el presentador: sus botones mueven todas las pantallas.
+const enlace = location.hash.match(/^#clave=(\w+)/);
+if (enlace) localStorage.setItem("clave", enlace[1]);
+const CLAVE = localStorage.getItem("clave");
+// La web de GitHub escucha al servidor del HP; si se abre desde un servidor propio, usa ese.
+const SERVIDOR = location.hostname.endsWith("github.io") ? "https://nova-hp.tail8fa919.ts.net:8443" : "";
 let actual = Math.min(Math.max(parseInt(location.hash.slice(1)) || 0, 0), PASOS.length - 1);
 let panelAbierto = null;
 
@@ -40,14 +46,18 @@ function pintar() {
 
   $("#cuenta").textContent = `${actual + 1} / ${PASOS.length}`;
   history.replaceState(null, "", "#" + actual);
-  avisarEstado(p.tipo === "cita" ? p.ref : titulo, s.nombre);
 }
 
-function ir(n) {
+function mostrar(n) {
   if (n < 0 || n >= PASOS.length || n === actual) return;
   actual = n;
   cerrarPanel();
   pintar();
+}
+function ir(n) {
+  if (n < 0 || n >= PASOS.length) return;
+  mostrar(n);
+  if (CLAVE) fetch(`${SERVIDOR}/mando/ir/${n}`, { method: "POST", body: CLAVE }).catch(() => {});
 }
 
 function abrirPanel(cual) {
@@ -103,16 +113,9 @@ function despertar() {
 addEventListener("mousemove", despertar);
 addEventListener("touchstart", despertar);
 
-// Control desde el Apple Watch (solo si se abrió con el servidor, no en la web pública)
-const CON_SERVIDOR = location.protocol.startsWith("http") && !location.hostname.endsWith("github.io");
-function avisarEstado(titulo, seccion) {
-  if (!CON_SERVIDOR) return;
-  fetch("/estado", { method: "POST", body: JSON.stringify({ n: actual + 1, total: PASOS.length, titulo, seccion }) }).catch(() => {});
-}
-if (CON_SERVIDOR) {
-  const canal = new EventSource("/eventos");
-  canal.onmessage = e => ir(actual + (e.data === "adelante" ? 1 : -1));
-  canal.onopen = () => pintar();
+// Órdenes del servidor: todas las pantallas abiertas se mueven a la vez
+if (location.protocol.startsWith("http")) {
+  new EventSource(`${SERVIDOR}/eventos`).onmessage = e => mostrar(Number(e.data));
 }
 
 pintar();
