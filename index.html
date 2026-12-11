@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una familia trascendentemente feliz</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Paisaje de fondo: la casa se va construyendo según avanza la enseñanza -->
+<svg id="paisaje" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g class="estrellas"></g>
+  <circle class="sol" cx="1150" cy="520" r="130"/>
+  <path class="loma1" d="M0 700 Q300 590 650 690 T1600 650 V900 H0Z"/>
+  <path class="loma2" d="M0 780 Q420 700 880 770 T1600 750 V900 H0Z"/>
+
+  <g data-capa="camino"><path class="camino" d="M1150 760 C1120 800 1000 820 900 900 L1130 900 C1160 840 1180 800 1190 760Z"/></g>
+
+  <g data-capa="cimiento"><rect x="975" y="735" width="390" height="30" rx="5" fill="#d9a94f"/>
+    <text x="1170" y="757" text-anchor="middle" class="rotulo">DIOS EN EL CENTRO</text></g>
+  <g data-capa="paredes"><rect x="1000" y="550" width="340" height="185" fill="#f3e7d3"/></g>
+  <g data-capa="techo"><path d="M970 560 L1170 420 L1370 560Z" fill="#a4553c"/><rect x="1270" y="450" width="35" height="70" fill="#8a4532"/></g>
+  <g data-capa="puerta"><path d="M1135 735 V655 a35 35 0 0 1 70 0 V735Z" fill="#6b4a34"/><circle cx="1190" cy="690" r="5" fill="#d9a94f"/></g>
+  <g data-capa="luz"><g class="ventanas"><rect x="1030" y="595" width="70" height="65" rx="6"/><rect x="1240" y="595" width="70" height="65" rx="6"/></g>
+    <path d="M1065 595v65M1030 627h70M1275 595v65M1240 627h70" stroke="#8a6a3a" stroke-width="4"/></g>
+
+  <g data-capa="arbol"><path d="M1455 755 V620" stroke="#6b4a34" stroke-width="22" stroke-linecap="round"/>
+    <g fill="#4f7a55"><circle cx="1455" cy="575" r="72"/><circle cx="1405" cy="620" r="50"/><circle cx="1510" cy="615" r="52"/></g>
+    <g fill="#e8a13c"><circle cx="1430" cy="555" r="11"/><circle cx="1485" cy="590" r="11"/><circle cx="1400" cy="625" r="11"/><circle cx="1515" cy="640" r="11"/><circle cx="1460" cy="620" r="11"/></g></g>
+
+  <g data-capa="ofrenda"><path d="M870 745 h90 l-14 45 h-62Z" fill="#b98a52"/><g fill="#e8a13c"><circle cx="893" cy="740" r="16"/><circle cx="920" cy="732" r="18"/><circle cx="942" cy="742" r="15"/></g></g>
+
+  <g data-capa="familia" fill="#17241f">
+    <g transform="translate(775 800)"><circle cy="-72" r="15"/><path d="M-18 0 Q-18 -54 0 -54 T18 0Z"/></g>
+    <g transform="translate(820 800)"><circle cy="-66" r="14"/><path d="M-17 0 Q-17 -49 0 -49 T17 0Z"/></g>
+    <g transform="translate(857 802)"><circle cy="-44" r="11"/><path d="M-12 0 Q-12 -31 0 -31 T12 0Z"/></g>
+  </g>
+
+  <g data-capa="huellas" fill="#f6d58e"><ellipse cx="1005" cy="885" rx="9" ry="15" transform="rotate(40 1005 885)"/><ellipse cx="1050" cy="868" rx="8" ry="14" transform="rotate(50 1050 868)"/><ellipse cx="1075" cy="840" rx="7" ry="12" transform="rotate(35 1075 840)"/><ellipse cx="1115" cy="828" rx="6" ry="10" transform="rotate(45 1115 828)"/></g>
+</svg>
+
+<nav id="secciones"></nav>
+
+<main>
+  <section id="texto"></section>
+  <div id="medallon"><svg id="dibujo" viewBox="0 0 400 400"></svg></div>
+</main>
+
+<aside id="panel" hidden>
+  <button id="cerrar" title="Cerrar">×</button>
+  <h3></h3>
+  <div></div>
+</aside>
+
+<footer>
+  <div class="info">
+    <button data-panel="explicar">Explicación</button>
+    <button data-panel="citas">Citas</button>
+    <button data-panel="reflexion">Reflexión</button>
+  </div>
+  <div class="mover">
+    <button id="atras" aria-label="Atrás">‹</button>
+    <span id="cuenta"></span>
+    <button id="adelante" aria-label="Adelante">›</button>
+  </div>
+  <div class="extra"><button id="completa">Pantalla completa</button></div>
+</footer>
+
+<script src="guion.js"></script>
+<script src="dibujos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
