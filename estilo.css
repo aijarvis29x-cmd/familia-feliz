@@ -40,9 +40,30 @@ h1 { font-family: "Iowan Old Style", Georgia, serif; font-weight: 600; font-size
 h1.largo { font-size: clamp(26px, 3.4vw, 58px); }
 h1.ref { color: #ffe3a6; }
 .sub { font-size: clamp(18px, 2.1vw, 34px); line-height: 1.45; margin-top: 3vh; }
-.fichas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4vh; list-style: none; }
-.fichas li { background: rgba(255,248,234,.94); color: #263d38; text-shadow: none; border-radius: 16px; padding: 14px 22px; font-size: clamp(16px, 1.8vw, 28px); font-weight: 600; animation: subir .7s both, flotar 4s ease-in-out infinite; }
-.fichas.tachadas li { animation: subir .7s both, apagarse 1.4s 2.2s forwards; }
+.fichas { display: flex; justify-content: center; align-items: stretch; gap: 2vw; margin-top: 5vh; list-style: none; }
+.fichas li { position: relative; flex: 1; max-width: min(300px, 34vh); display: flex; flex-direction: column; align-items: center; gap: 1.5vh; background: rgba(255,248,234,.95); color: #263d38; text-shadow: none; border-radius: 26px; padding: 2.5vh 1.2vw; font-size: clamp(15px, 1.8vw, 28px); font-weight: 700; line-height: 1.2; box-shadow: 0 18px 40px rgba(0,0,0,.3); animation: entraFicha .9s var(--entra) cubic-bezier(.2,.9,.3,1.35) both, flotar 4s var(--entra) ease-in-out infinite; }
+.fichas svg { width: 100%; aspect-ratio: 1; overflow: visible; }
+.fichas.tachadas li > * { animation: apagarse 1s var(--tacha) forwards; }
+.fichas.tachadas li::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font-size: min(13vw, 24vh); font-weight: 300; color: #d9594c; opacity: 0; animation: marcar .6s var(--tacha) cubic-bezier(.2,.9,.3,1.5) forwards; }
+body.hay-fichas #texto { width: 100%; text-align: center; }
+body.hay-fichas #medallon { display: none; }
+body.hay-fichas #paisaje { opacity: .4; }
+
+/* movimientos de los dibujos de las tarjetas */
+.fichas g[class] { transform-box: fill-box; transform-origin: center; }
+.fichas .flota { animation: bote 2.6s ease-in-out infinite; }
+.fichas .gira { animation: giro 14s linear infinite; }
+.fichas .late { animation: pulso 1.4s ease-in-out infinite; }
+.fichas .mece { animation: vaiven 2.4s ease-in-out infinite; }
+.fichas .cae { animation: caer 2.2s ease-in infinite both; }
+.fichas .sube { animation: elevar 2.8s ease-out infinite both; }
+.fichas .brilla { animation: latido 1.8s ease-in-out infinite; }
+.fichas .pasa { animation: lado 4s ease-in-out infinite; }
+.fichas .pasa2 { animation: lado 4s ease-in-out infinite reverse; }
+.fichas .asoma { animation: asomar 4s ease-in-out infinite; }
+.fichas .voltea { animation: voltear 5s ease-in-out infinite; }
+.fichas .busca { animation: buscar 3.5s ease-in-out infinite; }
+.fichas .llama { transform-origin: 50% 100%; animation: arder .7s ease-in-out infinite alternate; }
 
 #medallon { flex: 1; display: flex; justify-content: center; opacity: 0; transform: scale(.7); transition: opacity .6s, transform .8s cubic-bezier(.2,.9,.3,1.25); }
 body.hay-dibujo #medallon { opacity: 1; transform: none; }
@@ -72,12 +93,27 @@ body.quieto footer, body.quieto #secciones { opacity: .15; }
 @keyframes aparecer { to { opacity: 1; } }
 @keyframes latido { 50% { opacity: .55; } }
 @keyframes flotar { 50% { translate: 0 -9px; } }
-@keyframes apagarse { to { opacity: .28; transform: scale(.9); filter: grayscale(1); } }
+@keyframes apagarse { to { opacity: .35; filter: grayscale(1); } }
+@keyframes entraFicha { from { opacity: 0; transform: translateY(110px) scale(.4) rotate(-10deg); } }
+@keyframes marcar { from { opacity: 0; transform: scale(2.5) rotate(-30deg); } to { opacity: .9; transform: none; } }
+@keyframes bote { 50% { transform: translateY(-6px); } }
+@keyframes giro { to { transform: rotate(360deg); } }
+@keyframes pulso { 15% { transform: scale(1.16); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } 60% { transform: scale(1); } }
+@keyframes vaiven { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes caer { 0% { transform: translateY(-22px); opacity: 0; } 25% { opacity: 1; } 75% { transform: translateY(16px); opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
+@keyframes elevar { 0% { transform: translateY(6px) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-22px) scale(1.2); opacity: 0; } }
+@keyframes lado { 50% { transform: translateX(6px); } }
+@keyframes asomar { 0%, 100% { transform: translateY(12px); } 50% { transform: translateY(-8px); } }
+@keyframes voltear { 0%, 70% { transform: rotate(0); } 90%, 100% { transform: rotate(180deg); } }
+@keyframes buscar { 25% { transform: translate(10px, 4px); } 50% { transform: translate(2px, 11px); } 75% { transform: translate(-6px, 2px); } }
+@keyframes arder { from { transform: scale(.92, 1.08) rotate(-4deg); } to { transform: scale(1.08, .94) rotate(4deg); } }
 
 @media (max-aspect-ratio: 1/1) {
   main { flex-direction: column; justify-content: flex-start; inset: 130px 6vw 170px; }
   #texto { width: 100%; }
   #medallon { flex: none; width: 70vw; }
+  .fichas { flex-wrap: wrap; margin-top: 2vh; gap: 3vw; }
+  .fichas li { flex: 0 0 40vw; max-width: 23vh; }
   footer { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
   .extra { display: none; }
 }

@@ -40,8 +40,10 @@ function pintar() {
   if (p.tipo === "cita") html += `<h1 class="ref">${p.ref}</h1><p class="sub">${titulo}</p>`;
   else html += `<h1 class="${titulo.length > 70 ? "largo" : ""}">${titulo}</h1>`;
   if (p.sub && p.tipo !== "cita") html += `<p class="sub">${p.sub}</p>`;
-  if (p.fichas) html += `<ul class="fichas ${actual === 2 ? "tachadas" : ""}">${p.fichas.map((f, i) =>
-    `<li style="animation-delay:${.4 + i * .3}s${actual === 2 ? `, ${2.6 + i * .25}s` : ""}">${f}</li>`).join("")}</ul>`;
+  const tachar = actual === 2; // lo que "creemos" se tacha después de mostrarlo
+  if (p.fichas) html += `<ul class="fichas ${tachar ? "tachadas" : ""}">${p.fichas.map(([icono, texto], i) =>
+    `<li style="--entra:${.4 + i * .7}s; --tacha:${6.5 + i * .35}s"><svg viewBox="0 0 100 100">${ICONOS[icono]}</svg><span>${texto}</span></li>`).join("")}</ul>`;
+  document.body.classList.toggle("hay-fichas", !!p.fichas);
   $("#texto").innerHTML = html;
 
   $("#cuenta").textContent = `${actual + 1} / ${PASOS.length}`;

@@ -11,6 +11,10 @@ const DIBUJOS = (() => {
   const corazon = (x, y, k) => `M${x} ${y + 28 * k} C${x - 55 * k} ${y - 8 * k} ${x - 30 * k} ${y - 48 * k} ${x} ${y - 18 * k} C${x + 30 * k} ${y - 48 * k} ${x + 55 * k} ${y - 8 * k} ${x} ${y + 28 * k}Z`;
 
   return {
+    // Una familia que se pregunta
+    pregunta: p(105, 335, 1.15, 0) + p(180, 335, 1.15, .3) + p(245, 335, .8, .6) + t("M265 125 C265 70 350 70 350 122 C350 160 308 158 308 195", 1.1) + o("r", 308, 230, 11, 2.2) + o("r", 125, 150, 8, 1.6) + o("r", 155, 120, 11, 1.9) + o("r", 195, 100, 14, 2.2),
+    // Balanza: el trabajo y la familia
+    equilibrio: t("M200 100 V320 M150 322 H250", 0) + t("M90 165 L310 115", .5) + t("M90 165 L55 245 H125 Z", 1) + t("M310 115 L275 195 H345 Z", 1.2) + t("M65 285 h50 v-35 h-50 Z M80 250 v-10 h20 v10", 1.8) + f("c", corazon(310, 170, .8), 2.1) + o("r", 200, 90, 14, .4),
     // Una familia reunida bajo un mismo techo
     decision: t("M70 175 L200 80 L330 175") + p(135, 320, 1.15, .5) + p(210, 320, 1.15, .8) + p(275, 320, .8, 1.1) + t("M80 322 H325", .3) + f("c", corazon(200, 145, .7), 1.8),
     // Ladrillos que se apilan y una lámpara (sabiduría)
@@ -43,5 +47,49 @@ const DIBUJOS = (() => {
     relato: p(95, 300, 1.3, 0) + p(265, 325, .75, .5) + p(325, 305, .7, .7) + f("r", "M180 320 C140 295 165 260 185 230 C188 262 225 272 210 305 C205 318 192 324 180 320Z", 1.2) + t("M150 335 L225 318 M150 318 L225 335", 1) + t("M120 140 C100 70 260 55 265 120 C270 165 190 175 160 160 L125 180 L135 152 C128 150 123 146 120 140", 1.5) + o("r", 165, 115, 8, 2.3) + o("r", 195, 115, 8, 2.5) + o("r", 225, 115, 8, 2.7),
     // Arbolito guiado por un tutor
     arbolito: t("M80 325 H320", 0) + t("M235 325 V130", .3) + t("M185 325 C185 260 205 230 205 140", .8) + t("M200 230 L235 230 M204 175 L235 175", 1.5) + o("v", 200, 120, 45, 1.8) + o("v", 165, 150, 28, 2) + o("v", 232, 100, 28, 2.2) + o("r", 90, 100, 22, 2.4)
+  };
+})();
+
+// Dibujos a color y en movimiento para las tarjetas. Lienzo de 100 x 100.
+// Clases de movimiento (en estilo.css): flota, gira, late, mece, cae, sube, brilla, pasa
+const ICONOS = (() => {
+  const g = (cl, s, x) => `<g class="${cl}" style="animation-delay:${s}s">${x}</g>`;
+  const c = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+  const r = (x, y, w, h, col, rx = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${col}"/>`;
+  const f = (d, col) => `<path d="${d}" fill="${col}"/>`;
+  const l = (d, col, w = 4) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const oro = "#e6a92f", oro2 = "#f7cd62", rojo = "#d9594c", verde = "#4f8a5b", verde2 = "#86bd7c", azul = "#4a7fa8", cafe = "#8a5a3b", piel = "#e8b48c", tinta = "#2c3f3a", crema = "#fbeed2";
+  const corazon = (x, y, k, col) => f(`M${x} ${y + 14 * k} C${x - 27 * k} ${y - 4 * k} ${x - 15 * k} ${y - 24 * k} ${x} ${y - 9 * k} C${x + 15 * k} ${y - 24 * k} ${x + 27 * k} ${y - 4 * k} ${x} ${y + 14 * k}Z`, col);
+  const persona = (x, y, k, col) => c(x, y - 30 * k, 8 * k, piel) + f(`M${x - 11 * k} ${y} Q${x - 11 * k} ${y - 21 * k} ${x} ${y - 21 * k} Q${x + 11 * k} ${y - 21 * k} ${x + 11 * k} ${y}Z`, col);
+  const moneda = (x, y) => c(x, y, 9, oro) + c(x, y, 5.5, oro2) + l(`M${x} ${y - 3}v6`, oro, 2);
+  const pila = (x, n) => Array.from({ length: n }, (_, i) => `<ellipse cx="${x}" cy="${86 - i * 8}" rx="14" ry="5.5" fill="${i % 2 ? oro2 : oro}" stroke="#b47d15" stroke-width="1"/>`).join("");
+  const sol = (x, y, k) => g("gira", 0, Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return l(`M${x + Math.cos(a) * 17 * k} ${y + Math.sin(a) * 17 * k}L${x + Math.cos(a) * 24 * k} ${y + Math.sin(a) * 24 * k}`, oro, 4 * k); }).join("")) + c(x, y, 12 * k, oro2);
+  const check = g("late", 0, c(50, 50, 34, verde) + l("M33 51 L45 63 L68 38", "#fff", 8));
+  const brujula = c(50, 50, 38, cafe) + c(50, 50, 31, crema) + l("M50 23v5M50 72v5M23 50h5M72 50h5", cafe, 3) + g("mece", 0, f("M50 24 L58 50 L42 50Z", rojo) + f("M50 76 L58 50 L42 50Z", azul)) + c(50, 50, 4, tinta);
+
+  return {
+    dinero: pila(30, 4) + pila(62, 6) + g("cae", 0, moneda(30, 30)) + g("cae", 1.1, moneda(62, 14)) + g("flota", .4, r(66, 24, 28, 17, verde2) + c(80, 32.5, 5, verde)),
+    casa: g("sube", 0, c(70, 22, 4, "#b9c2c9")) + g("sube", 1, c(72, 22, 5, "#b9c2c9")) + g("sube", 2, c(69, 22, 3.5, "#b9c2c9")) + r(64, 25, 11, 20, cafe) + r(22, 48, 56, 40, "#f2d9a8") + f("M13 52 L50 20 L87 52Z", rojo) + r(43, 64, 15, 24, cafe) + g("brilla", 0, r(27, 58, 12, 12, oro2) + r(62, 58, 11, 12, oro2)) + r(10, 87, 80, 5, verde),
+    graduado: persona(50, 92, 1.5, azul) + g("mece", 0, f("M50 18 L82 31 L50 44 L18 31Z", tinta) + f("M35 38 V50 Q50 57 65 50 V38 L50 44Z", tinta) + l("M78 32 V50", oro, 2.5) + c(78, 52, 3.5, oro)) + g("late", .2, f("M16 56l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z", oro)) + g("late", .9, f("M86 62l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1Z", oro)),
+    sinproblemas: sol(38, 36, 1.3) + g("pasa", 0, f("M40 78 C28 78 28 60 43 61 C46 46 70 46 72 61 C87 59 90 78 75 78Z", "#ffffff") + l("M40 78 C28 78 28 60 43 61 C46 46 70 46 72 61 C87 59 90 78 75 78Z", "#a9c4d8", 2.5)) + g("flota", .5, l("M68 24q5 -6 10 0q5 -6 10 0", tinta, 2.5)),
+    amar: g("late", 0, corazon(50, 52, 1.8, rojo)) + g("sube", .3, corazon(20, 55, .45, "#ef9a8f")) + g("sube", 1.4, corazon(82, 60, .55, "#ef9a8f")),
+    respetar: persona(50, 94, 1.5, verde) + g("mece", 0, l("M36 74 L22 48", piel, 7)) + g("mece", .6, l("M64 74 L78 48", piel, 7)) + g("brilla", 0, c(50, 15, 7, oro2) + l("M30 20l-7 -6M70 20l7 -6M50 4v-1", oro, 3.5)),
+    palabra: f("M50 38 C38 30 24 30 10 35 V80 C24 75 38 75 50 83 C62 75 76 75 90 80 V35 C76 30 62 30 50 38Z", cafe) + f("M50 40 C39 33 26 33 15 37 V74 C27 71 39 71 50 78 C61 71 73 71 85 74 V37 C74 33 61 33 50 40Z", crema) + l("M50 40V78", cafe, 2) + l("M23 47q10 -3 19 1M23 56q10 -3 19 1M58 48q9 -4 19 -1M58 57q9 -4 19 -1", "#9c8a6a", 2.5) + g("brilla", 0, l("M50 24V10M36 26L27 16M64 26L73 16", oro, 4)),
+    corona: g("flota", 0, f("M18 72 L12 30 L33 48 L50 20 L67 48 L88 30 L82 72Z", oro) + r(18, 72, 64, 12, "#c98f1d") + c(12, 28, 5, oro2) + c(50, 18, 5, oro2) + c(88, 28, 5, oro2) + c(50, 60, 6, rojo) + c(32, 64, 4, azul) + c(68, 64, 4, azul)) + g("brilla", .5, l("M20 12v8M16 16h8M80 8v8M76 12h8", oro, 2.5)),
+    perdonar: g("pasa", 0, persona(36, 90, 1.5, azul)) + g("pasa2", 0, persona(64, 90, 1.5, rojo)) + g("mece", 0, l("M36 70 Q50 82 64 70", piel, 6)) + g("late", .3, corazon(50, 20, .8, rojo)),
+    paciencia: g("voltea", 0, r(26, 10, 48, 8, cafe) + r(26, 82, 48, 8, cafe) + f("M32 18 H68 C68 36 54 42 54 50 C54 58 68 64 68 82 H32 C32 64 46 58 46 50 C46 42 32 36 32 18Z", "#dcecf4") + f("M39 28 H61 C58 37 52 40 50 46 C48 40 42 37 39 28Z", oro) + f("M34 82 C36 70 46 66 50 64 C54 66 64 70 66 82Z", oro) + l("M50 48V64", oro, 2)),
+    respeto: persona(28, 90, 1.45, verde) + persona(72, 90, 1.45, oro) + g("flota", 0, r(10, 8, 34, 22, "#fff", 9) + f("M24 29l2 9 8 -9Z", "#fff") + corazon(27, 19, .42, rojo)) + g("flota", 1, r(56, 8, 34, 22, "#fff", 9) + f("M66 29l8 9 2 -9Z", "#fff") + corazon(73, 19, .42, rojo)),
+    decidir: brujula,
+    pan: g("sube", 0, l("M36 34q-6 -7 0 -14", "#c9bfae", 3)) + g("sube", .9, l("M52 32q-6 -7 0 -14", "#c9bfae", 3)) + g("sube", 1.7, l("M68 34q-6 -7 0 -14", "#c9bfae", 3)) + f("M16 68 C10 42 90 42 84 68 V76 H16Z", "#d9973f") + l("M32 52l8 12M48 49l8 13M64 52l8 12", "#f6d08a", 4) + r(10, 76, 80, 8, cafe, 4),
+    trabajo: g("flota", 0, l("M37 34 V24 H63 V34", tinta, 6) + r(14, 34, 72, 48, cafe, 8) + r(14, 52, 72, 6, "#6d442b", 0) + r(43, 47, 14, 16, oro, 3)) + g("gira", 0, l("M84 12v16M76 20h16M78 14l12 12M90 14l-12 12", oro, 2.5)),
+    familia: g("flota", 0, persona(25, 90, 1.35, azul)) + g("flota", .5, persona(75, 90, 1.35, rojo)) + g("flota", .25, persona(50, 92, .95, verde)) + g("late", 0, corazon(50, 24, .95, rojo)),
+    amanecer: g("asoma", 0, sol(50, 55, 1.4)) + f("M0 66 Q28 48 55 66 T100 62 V92 H0Z", verde2) + f("M0 78 Q35 64 70 78 T100 76 V92 H0Z", verde) + g("pasa", 0, l("M18 22q5 -6 10 0q5 -6 10 0", tinta, 2.5)),
+    gratitud: g("late", 0, corazon(50, 36, 1.35, rojo)) + f("M12 58 C22 54 34 66 49 74 V90 C32 88 16 76 12 58Z", piel) + f("M88 58 C78 54 66 66 51 74 V90 C68 88 84 76 88 58Z", piel) + g("brilla", 0, l("M50 8v-4M24 16l-6 -6M76 16l6 -6", oro, 3.5)),
+    obediencia: check,
+    provee: g("mece", 0, l("M50 92V30", "#b98a2e", 4) + [34, 48, 62].map(y => f(`M50 ${y + 8}q-20 -2 -20 -18q18 2 20 18Z`, oro) + f(`M50 ${y + 8}q20 -2 20 -18q-18 2 -20 18Z`, oro)).join("") + f("M50 32q-9 -12 0 -24q9 12 0 24Z", oro2)) + g("cae", .3, c(20, 28, 3.5, azul)) + g("cae", 1.3, c(80, 22, 3.5, azul)),
+    generosidad: g("flota", 0, r(22, 46, 56, 42, rojo, 4) + r(17, 36, 66, 14, "#e5736a", 4) + r(44, 36, 12, 52, oro2, 0) + f("M50 36 C30 36 26 16 40 18 C48 19 50 30 50 36 C50 30 52 19 60 18 C74 16 70 36 50 36Z", oro)) + g("sube", .4, corazon(14, 34, .4, rojo)) + g("sube", 1.5, corazon(86, 30, .45, rojo)),
+    administracion: g("cae", 0, moneda(50, 20)) + f("M20 60 C20 36 74 32 80 54 L90 56 V70 L80 72 C76 78 72 80 68 81 V90 H58 V83 H44 V90 H34 V80 C25 76 20 69 20 60Z", "#ee98a4") + f("M66 42l10 -10 3 17Z", "#e07e8d") + c(70, 55, 3, tinta) + r(42, 40, 18, 4, "#a95563") + l("M20 58q-10 -2 -6 -10", "#ee98a4", 3),
+    buscar: c(50, 46, 4, "none") + g("busca", 0, c(42, 40, 24, "#d7ecf6") + `<circle cx="42" cy="40" r="24" fill="none" stroke="${cafe}" stroke-width="7"/>` + l("M60 58 L82 82", cafe, 10) + corazon(42, 41, .65, oro)),
+    fe: g("brilla", 0, c(50, 28, 24, "#ffe9a8")) + r(37, 46, 26, 42, crema, 3) + l("M37 56q8 6 10 -2", "#e6d5ad", 4) + l("M50 46v-8", tinta, 3) + g("llama", 0, f("M50 40 C36 34 42 22 51 8 C52 22 66 28 58 37 C55 40 53 41 50 40Z", oro) + f("M51 38 C45 34 48 28 52 22 C53 29 59 33 51 38Z", rojo)) + r(26, 87, 48, 6, cafe, 3),
   };
 })();
